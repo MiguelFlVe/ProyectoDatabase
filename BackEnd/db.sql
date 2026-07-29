@@ -681,3 +681,4 @@ INSERT INTO casosReportados (idBrote, fechaReporte, casosConfirmados, casosSospe
 (38, NOW(), 105, 22, 4, 72),
 (39, NOW(), 165, 47, 13, 115),
 (40, NOW(), 87, 17, 2, 60);
+
