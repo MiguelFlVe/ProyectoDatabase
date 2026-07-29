@@ -1,0 +1,99 @@
+import { getUsers, getCities, getHospitals, getRoles, createUser, validateSignInFields, showMessage, renderSignInView, renderSignUpView } from './index.js';
+
+const mainContainer = document.querySelector('.form-card');
+
+const initializeSignIn = () => {
+    renderSignInView(mainContainer, handleSignIn, showSignUpView);
+};
+
+const handleSignIn = async ({ user, password, messageElement }) => {
+    const validation = validateSignInFields(user, password);
+
+    if (!validation.valid) {
+        showMessage(messageElement, validation.message, true);
+        return;
+    }
+
+    try {
+        const users = await getUsers();
+        const matchedUser = Array.isArray(users)
+            ? users.find((foundUser) =>
+                (foundUser.email === user || foundUser.username === user || foundUser.user === user) &&
+                (foundUser.password === password || foundUser.password == null)
+            )
+            : null;
+
+        if (matchedUser) {
+            showMessage(messageElement, `Welcome back, ${matchedUser.username || matchedUser.email || 'user'}!`);
+            // TODO: Redirect to dashboard or load app content here.
+        } else {
+            showMessage(messageElement, 'Credentials not recognized. Please check and try again.', true);
+        }
+    } catch (error) {
+        showMessage(messageElement, error.message || 'Error connecting to the backend.', true);
+    }
+};
+
+const handleSignUp = async ({ firstName, lastName, city, email, password, messageElement }) => {
+    if (!firstName || !lastName || !city || !email || !password) {
+        showMessage(messageElement, 'Please fill in every field to create your account.', true);
+        return;
+    }
+
+    try {
+        // Resolve role id for 'Usuario'
+        const roles = await getRoles();
+        const usuarioRole = Array.isArray(roles) ? roles.find(r => (r.nombre || r.name) === 'Usuario') : null;
+        const idRol = usuarioRole ? (usuarioRole.idRol ?? usuarioRole.id) : null;
+
+        // Resolve hospital for selected city (pick first hospital in that city)
+        const hospitals = await getHospitals();
+        const matchedHospital = Array.isArray(hospitals)
+            ? hospitals.find(h => (h.idCiudad ?? h.cityId ?? h.city) == city)
+            : null;
+        const idHospital = matchedHospital ? (matchedHospital.idHospital ?? matchedHospital.id) : null;
+
+        const payload = {
+            idRol,
+            idHospital,
+            nombre: firstName,
+            apellido: lastName,
+            correo: email,
+            contraseña: password,
+            estado: 'Activo'
+        };
+
+        const created = await createUser(payload);
+
+        showMessage(messageElement, 'Account created successfully! Redirecting to sign in...', false);
+
+        setTimeout(() => {
+            initializeSignIn();
+        }, 1200);
+    } catch (error) {
+        showMessage(messageElement, error.message || 'Error creating your account.', true);
+        setTimeout(() => {
+            initializeSignIn();
+        }, 1200);
+    }
+};
+
+const showSignUpView = async () => {
+    try {
+        const cities = await getCities();
+        const cityOptions = Array.isArray(cities)
+            ? cities.map((city) => ({
+                value: city.idCiudad ?? city.id,
+                label: city.nombre ?? city.name
+            }))
+            : [];
+
+        renderSignUpView(mainContainer, handleSignUp, initializeSignIn, cityOptions);
+    } catch (error) {
+        console.error('Failed to load cities:', error);
+        renderSignUpView(mainContainer, handleSignUp, initializeSignIn, []);
+    }
+};
+
+initializeSignIn();
+

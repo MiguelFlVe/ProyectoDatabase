@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { citiesRoutes } from './routes/cities.routes.js';
 import { countriesRoutes } from './routes/countries.routes.js';
 import { regionsRoutes } from './routes/regions.routes.js';
@@ -15,14 +17,20 @@ import { sicknessCasesRoutes } from './routes/sicknessCases.routes.js';
 
 dotenv.config();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const frontendPath = path.resolve(__dirname, '../../FrontEnd');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
 
+app.use(express.static(frontendPath));
+
 app.get('/', (req, res) => {
-  res.json({ saludo: 'Hola, compañeros. ¡El servidor está funcionando correctamente!' });
+  res.sendFile(path.join(frontendPath, 'index.html'));
 });
 
 app.use('/cities', citiesRoutes);
