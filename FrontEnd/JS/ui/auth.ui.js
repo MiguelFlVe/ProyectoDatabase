@@ -156,6 +156,13 @@ export const renderUserRoleView = (container, user, roleName, onBack) => {
         return;
     }
 
+    if (normalizedRole === 'administrador' || normalizedRole === 'admin') {
+        import('./administratorViewGeneration.js').then(({ renderAdministratorView }) => {
+            renderAdministratorView(container, user, roleName, onBack);
+        });
+        return;
+    }
+
     renderUserView(container, user, roleName, onBack);
 };
 
