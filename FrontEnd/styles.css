@@ -271,6 +271,64 @@ input[type='password']::placeholder {
     line-height: 1.6;
 }
 
+.user-view-card {
+    max-width: 1100px;
+}
+
+.user-view-header {
+    margin-bottom: 1rem;
+}
+
+.user-view-header h2 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.user-view-header p {
+    margin: 0.4rem 0 0;
+    color: #475569;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 1.25rem 0 1rem;
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+    background: #ffffff;
+}
+
+.user-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.user-data-table th,
+.user-data-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.user-data-table th {
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.user-data-table tbody tr:nth-child(even) {
+    background: #f8fbff;
+}
+
+.empty-state {
+    padding: 1.5rem;
+    color: #475569;
+    text-align: center;
+}
+
 .sign-message {
     margin-top: 0.5rem;
     font-size: 0.95rem;

@@ -1,5 +1,35 @@
 import { createMessageElement } from '../utilities/ui.util.js';
 
+const renderUserView = (container, user, roleName, onBack) => {
+    container.innerHTML = '';
+    container.appendChild(createHeader('Access granted', 'You are signed in with your assigned role.'));
+
+    const summary = document.createElement('div');
+    summary.className = 'role-summary';
+
+    const displayName = user.nombre || user.name || user.fullName || user.email || user.correo || 'User';
+
+    summary.innerHTML = `
+        <p class="role-label">Signed in as</p>
+        <h3>${displayName}</h3>
+        <div class="role-badge">${roleName}</div>
+        <p class="role-description">This view shows the role assigned to the user.</p>
+    `;
+
+    const backButton = document.createElement('button');
+    backButton.type = 'button';
+    backButton.className = 'primary-button';
+    backButton.textContent = 'Back to sign in';
+
+    container.appendChild(summary);
+    container.appendChild(backButton);
+
+    backButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        onBack();
+    });
+};
+
 const createInputField = ({ labelText, id, type = 'text', placeholder }) => {
     const label = document.createElement('label');
     label.htmlFor = id;
@@ -103,33 +133,16 @@ export const renderSignInView = (container, onSubmit, onCreateAccount) => {
 };
 
 export const renderUserRoleView = (container, user, roleName, onBack) => {
-    container.innerHTML = '';
-    container.appendChild(createHeader('Access granted', 'You are signed in with your assigned role.'));
+    const normalizedRole = typeof roleName === 'string' ? roleName.trim().toLowerCase() : '';
 
-    const summary = document.createElement('div');
-    summary.className = 'role-summary';
+    if (normalizedRole === 'usuario') {
+        import('./userViewGeneration.js').then(({ renderUserView }) => {
+            renderUserView(container, user, roleName, onBack);
+        });
+        return;
+    }
 
-    const displayName = user.nombre || user.name || user.fullName || user.email || user.correo || 'User';
-
-    summary.innerHTML = `
-        <p class="role-label">Signed in as</p>
-        <h3>${displayName}</h3>
-        <div class="role-badge">${roleName}</div>
-        <p class="role-description">This view shows the role assigned to the user.</p>
-    `;
-
-    const backButton = document.createElement('button');
-    backButton.type = 'button';
-    backButton.className = 'primary-button';
-    backButton.textContent = 'Back to sign in';
-
-    container.appendChild(summary);
-    container.appendChild(backButton);
-
-    backButton.addEventListener('click', (event) => {
-        event.preventDefault();
-        onBack();
-    });
+    renderUserView(container, user, roleName, onBack);
 };
 
 export const renderSignUpView = (container, onSubmit, onBack, cities = []) => {
