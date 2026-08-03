@@ -142,6 +142,13 @@ export const renderUserRoleView = (container, user, roleName, onBack) => {
         return;
     }
 
+    if (normalizedRole === 'investigador') {
+        import('./investigatorViewGeneration.js').then(({ renderInvestigatorView }) => {
+            renderInvestigatorView(container, user, roleName, onBack);
+        });
+        return;
+    }
+
     renderUserView(container, user, roleName, onBack);
 };
 
