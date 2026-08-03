@@ -11,4 +11,4 @@ export { getSicknessStates, getSicknessStateById, createSicknessState, updateSic
 export { getUsers, getUserById, createUser, updateUser, deleteUser } from './JS/services/users.service.js';
 export { isNonEmptyString, validateSignInFields } from './JS/utilities/validation.util.js';
 export { createMessageElement, showMessage } from './JS/utilities/ui.util.js';
-export { renderSignInView, renderSignUpView } from './JS/ui/auth.ui.js';
+export { renderSignInView, renderSignUpView, renderUserRoleView } from './JS/ui/auth.ui.js';

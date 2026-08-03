@@ -230,6 +230,47 @@ input[type='password']::placeholder {
     color: #475569;
 }
 
+.role-summary {
+    margin: 1rem 0 1.5rem;
+    padding: 1.4rem;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef6fb 100%);
+    border: 1px solid #dbeafe;
+}
+
+.role-label {
+    margin: 0 0 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0ea5e9;
+}
+
+.role-summary h3 {
+    margin: 0 0 0.9rem;
+    font-size: 1.4rem;
+    color: #0f172a;
+}
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.role-description {
+    margin: 0.85rem 0 0;
+    color: #475569;
+    line-height: 1.6;
+}
+
 .sign-message {
     margin-top: 0.5rem;
     font-size: 0.95rem;

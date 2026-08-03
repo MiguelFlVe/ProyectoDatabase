@@ -64,10 +64,10 @@ export const renderSignInView = (container, onSubmit, onCreateAccount) => {
     container.appendChild(createHeader('Sign In', 'Welcome back to your healthcare dashboard.'));
 
     const form = document.createElement('form');
-    const userField = createInputField({ labelText: 'Email', id: 'user', type: 'text', placeholder: 'example@health.com' });
+    const userField = createInputField({ labelText: 'Email or Username', id: 'user', type: 'text', placeholder: 'example@health.com' });
     const passwordField = createInputField({ labelText: 'Password', id: 'password', type: 'password', placeholder: 'Enter your password' });
     const button = document.createElement('button');
-    button.type = 'button';
+    button.type = 'submit';
     button.className = 'primary-button';
     button.textContent = 'Sign In';
 
@@ -87,7 +87,8 @@ export const renderSignInView = (container, onSubmit, onCreateAccount) => {
 
     const messageElement = createMessageElement(form);
 
-    button.addEventListener('click', () => {
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
         onSubmit({
             user: userField.input.value,
             password: passwordField.input.value,
@@ -98,6 +99,36 @@ export const renderSignInView = (container, onSubmit, onCreateAccount) => {
     createAccountButton.addEventListener('click', (event) => {
         event.preventDefault();
         onCreateAccount();
+    });
+};
+
+export const renderUserRoleView = (container, user, roleName, onBack) => {
+    container.innerHTML = '';
+    container.appendChild(createHeader('Access granted', 'You are signed in with your assigned role.'));
+
+    const summary = document.createElement('div');
+    summary.className = 'role-summary';
+
+    const displayName = user.nombre || user.name || user.fullName || user.email || user.correo || 'User';
+
+    summary.innerHTML = `
+        <p class="role-label">Signed in as</p>
+        <h3>${displayName}</h3>
+        <div class="role-badge">${roleName}</div>
+        <p class="role-description">This view shows the role assigned to the user.</p>
+    `;
+
+    const backButton = document.createElement('button');
+    backButton.type = 'button';
+    backButton.className = 'primary-button';
+    backButton.textContent = 'Back to sign in';
+
+    container.appendChild(summary);
+    container.appendChild(backButton);
+
+    backButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        onBack();
     });
 };
 
@@ -113,7 +144,7 @@ export const renderSignUpView = (container, onSubmit, onBack, cities = []) => {
     const passwordField = createInputField({ labelText: 'Password', id: 'password', type: 'password', placeholder: 'Create a password' });
 
     const button = document.createElement('button');
-    button.type = 'button';
+    button.type = 'submit';
     button.className = 'primary-button';
     button.textContent = 'Register account';
 
@@ -128,7 +159,8 @@ export const renderSignUpView = (container, onSubmit, onBack, cities = []) => {
 
     const messageElement = createMessageElement(form);
 
-    button.addEventListener('click', () => {
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
         onSubmit({
             firstName: firstNameField.input.value,
             lastName: lastNameField.input.value,

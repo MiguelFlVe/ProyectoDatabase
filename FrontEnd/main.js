@@ -1,9 +1,18 @@
-import { getUsers, getCities, getHospitals, getRoles, createUser, validateSignInFields, showMessage, renderSignInView, renderSignUpView } from './index.js';
+import { getUsers, getCities, getHospitals, getRoles, createUser, validateSignInFields, showMessage, renderSignInView, renderSignUpView, renderUserRoleView } from './index.js';
 
 const mainContainer = document.querySelector('.form-card');
 
 const initializeSignIn = () => {
     renderSignInView(mainContainer, handleSignIn, showSignUpView);
+};
+
+const resolveRoleName = (authenticatedUser, roles) => {
+    const roleId = authenticatedUser.idRol ?? authenticatedUser.roleId ?? authenticatedUser.idRole;
+    const matchedRole = Array.isArray(roles)
+        ? roles.find((role) => (role.idRol ?? role.id ?? role.roleId) == roleId)
+        : null;
+
+    return matchedRole ? (matchedRole.nombre || matchedRole.name || 'User') : 'User';
 };
 
 const handleSignIn = async ({ user, password, messageElement }) => {
@@ -16,16 +25,26 @@ const handleSignIn = async ({ user, password, messageElement }) => {
 
     try {
         const users = await getUsers();
+        const normalizedInput = typeof user === 'string' ? user.trim().toLowerCase() : '';
+        const normalizedPassword = typeof password === 'string' ? password.trim() : '';
+
         const matchedUser = Array.isArray(users)
-            ? users.find((foundUser) =>
-                (foundUser.email === user || foundUser.username === user || foundUser.user === user) &&
-                (foundUser.password === password || foundUser.password == null)
-            )
+            ? users.find((foundUser) => {
+                const possibleValues = [foundUser.correo, foundUser.email, foundUser.username, foundUser.user, foundUser.nombre, foundUser.name]
+                    .filter((value) => typeof value === 'string' && value.trim().length > 0);
+
+                const matchesIdentifier = possibleValues.some((value) => value.trim().toLowerCase() === normalizedInput);
+                const storedPassword = foundUser.contraseña ?? foundUser.password;
+                const matchesPassword = String(storedPassword ?? '').trim() === normalizedPassword;
+
+                return matchesIdentifier && matchesPassword;
+            })
             : null;
 
         if (matchedUser) {
-            showMessage(messageElement, `Welcome back, ${matchedUser.username || matchedUser.email || 'user'}!`);
-            // TODO: Redirect to dashboard or load app content here.
+            const roles = await getRoles();
+            const roleName = resolveRoleName(matchedUser, roles);
+            renderUserRoleView(mainContainer, matchedUser, roleName, initializeSignIn);
         } else {
             showMessage(messageElement, 'Credentials not recognized. Please check and try again.', true);
         }
