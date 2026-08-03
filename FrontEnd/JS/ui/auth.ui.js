@@ -149,6 +149,13 @@ export const renderUserRoleView = (container, user, roleName, onBack) => {
         return;
     }
 
+    if (normalizedRole === 'médico' || normalizedRole === 'medico') {
+        import('./healthPersonelViewGeneration.js').then(({ renderHealthPersonnelView }) => {
+            renderHealthPersonnelView(container, user, roleName, onBack);
+        });
+        return;
+    }
+
     renderUserView(container, user, roleName, onBack);
 };
 

@@ -340,6 +340,29 @@ input[type='password']::placeholder {
     font-weight: 700;
 }
 
+.action-card {
+    margin-top: 1.25rem;
+    padding: 1.2rem;
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+    background: #f8fbff;
+}
+
+.action-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.action-form {
+    display: grid;
+    gap: 0.9rem;
+}
+
+.forms-container {
+    display: grid;
+    gap: 1rem;
+}
+
 .empty-state {
     padding: 1.5rem;
     color: #475569;
