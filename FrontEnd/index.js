@@ -1,3 +1,5 @@
+// This module acts as a central barrel file for the frontend.
+// It re-exports the service helpers, validation helpers, UI helpers, and auth views so the rest of the app can import them from a single entry point.
 export { getCities, getCityById, createCity, updateCity, deleteCity } from './JS/services/cities.service.js';
 export { getCountries, getCountryById, createCountry, updateCountry, deleteCountry } from './JS/services/countries.service.js';
 export { getRegions, getRegionById, createRegion, updateRegion, deleteRegion } from './JS/services/regions.service.js';

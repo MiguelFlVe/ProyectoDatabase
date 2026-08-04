@@ -1,5 +1,6 @@
 import * as model from '../models/hospitals.models.js';
 
+// Controlador para gestionar las peticiones relacionadas con hospitales.
 export const getHospitals = async (req, res, next) => {
   try {
     const items = await model.getAllHospitals();
@@ -9,6 +10,7 @@ export const getHospitals = async (req, res, next) => {
   }
 };
 
+// Obtiene un hospital por su id.
 export const getHospitalById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -22,6 +24,7 @@ export const getHospitalById = async (req, res, next) => {
   }
 };
 
+// Crea un hospital nuevo a partir del cuerpo de la solicitud.
 export const createHospital = async (req, res, next) => {
   try {
     const item = await model.createHospital(req.body);
@@ -31,6 +34,7 @@ export const createHospital = async (req, res, next) => {
   }
 };
 
+// Actualiza un hospital existente y devuelve el recurso actualizado.
 export const updateHospital = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -45,6 +49,7 @@ export const updateHospital = async (req, res, next) => {
   }
 };
 
+// Elimina un hospital si existe.
 export const deleteHospital = async (req, res, next) => {
   try {
     const { id } = req.params;

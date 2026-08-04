@@ -1,5 +1,6 @@
 import { request } from '../api/api.js';
 
+// Service layer for user-related CRUD requests against the backend.
 const endpoint = '/users';
 
 export const getUsers = () => request(endpoint);

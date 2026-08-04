@@ -1,5 +1,6 @@
 import * as model from '../models/sicknessStates.models.js';
 
+// Controlador para gestionar las peticiones relacionadas con estados de enfermedad.
 export const getSicknessStates = async (req, res, next) => {
   try {
     const items = await model.getAllSicknessStates();
@@ -9,6 +10,7 @@ export const getSicknessStates = async (req, res, next) => {
   }
 };
 
+// Obtiene un estado de enfermedad por su id.
 export const getSicknessStateById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -22,6 +24,7 @@ export const getSicknessStateById = async (req, res, next) => {
   }
 };
 
+// Crea un estado de enfermedad nuevo a partir del cuerpo de la solicitud.
 export const createSicknessState = async (req, res, next) => {
   try {
     const item = await model.createSicknessState(req.body);
@@ -31,6 +34,7 @@ export const createSicknessState = async (req, res, next) => {
   }
 };
 
+// Actualiza un estado de enfermedad existente y devuelve el recurso actualizado.
 export const updateSicknessState = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -45,6 +49,7 @@ export const updateSicknessState = async (req, res, next) => {
   }
 };
 
+// Elimina un estado de enfermedad si existe.
 export const deleteSicknessState = async (req, res, next) => {
   try {
     const { id } = req.params;

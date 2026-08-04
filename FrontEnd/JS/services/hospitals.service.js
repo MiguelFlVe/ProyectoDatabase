@@ -1,5 +1,6 @@
 import { request } from '../api/api.js';
 
+// Service layer for hospital-related CRUD requests against the backend.
 const endpoint = '/hospitals';
 
 export const getHospitals = () => request(endpoint);

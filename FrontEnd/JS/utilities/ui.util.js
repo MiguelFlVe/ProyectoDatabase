@@ -1,3 +1,5 @@
+// UI helpers for small, reusable feedback elements.
+// These functions keep the forms consistent when showing validation or success messages.
 export const createMessageElement = (form) => {
     const messageElement = document.createElement('p');
     messageElement.className = 'sign-message';

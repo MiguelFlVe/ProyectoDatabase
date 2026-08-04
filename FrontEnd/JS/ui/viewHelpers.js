@@ -6,11 +6,13 @@ import { getSickness } from '../services/sickness.service.js';
 import { getSicknessCases } from '../services/sicknessCases.service.js';
 import { getSicknessStates } from '../services/sicknessStates.service.js';
 
+// Converts values to numbers while safely handling null, undefined, and non-numeric strings.
 export const toNumber = (value) => {
     const numericValue = Number(value);
     return Number.isNaN(numericValue) ? null : numericValue;
 };
 
+// Finds the newest timestamp from a group of date-like values.
 export const getMostRecentDate = (values = []) => {
     let highest = 0;
 
@@ -24,6 +26,7 @@ export const getMostRecentDate = (values = []) => {
     return highest;
 };
 
+// Assigns a ranking score so the outbreak list can be ordered by closeness to the logged-in hospital.
 export const getPriority = (row, userHospitalData, userCityId, userRegionId, userCountryId) => {
     const hospitalId = toNumber(row.hospital?.idHospital ?? row.hospitalId);
     const cityId = toNumber(row.city?.idCiudad ?? row.cityId);
@@ -54,6 +57,7 @@ export const getPriority = (row, userHospitalData, userCityId, userRegionId, use
     return 4;
 };
 
+// Creates the common heading block used by the role-based dashboards.
 export const createHeader = (title, subtitle) => {
     const header = document.createElement('div');
     header.className = 'user-view-header';
@@ -68,6 +72,7 @@ export const createHeader = (title, subtitle) => {
     return header;
 };
 
+// Builds an input field wrapper with a label and the underlying input element.
 export const createField = ({ labelText, id, type = 'text', placeholder, value = '' }) => {
     const wrapper = document.createElement('div');
     wrapper.className = 'field-group';
@@ -86,6 +91,7 @@ export const createField = ({ labelText, id, type = 'text', placeholder, value =
     return { wrapper, input };
 };
 
+// Builds a select dropdown wrapper for forms that need fixed choices.
 export const createSelect = ({ labelText, id, options = [], defaultValue = '' }) => {
     const wrapper = document.createElement('div');
     wrapper.className = 'field-group';
@@ -111,6 +117,7 @@ export const createSelect = ({ labelText, id, options = [], defaultValue = '' })
     return { wrapper, select };
 };
 
+// Wraps a form body inside a labeled card section for the administrative and health personnel views.
 export const createFormSection = (container, title, body) => {
     const section = document.createElement('section');
     section.className = 'action-card';
@@ -122,6 +129,7 @@ export const createFormSection = (container, title, body) => {
     container.appendChild(section);
 };
 
+// Collects outbreak, case, and geographic data, then enriches each row with location and priority information.
 export const buildBrotesRows = async (user) => {
     const [brotes, cases, states, hospitals, cities, regions, countries] = await Promise.all([
         getSickness(),

@@ -1,5 +1,6 @@
 import { request } from '../api/api.js';
 
+// Service layer for role-related CRUD requests against the backend.
 const endpoint = '/roles';
 
 export const getRoles = () => request(endpoint);

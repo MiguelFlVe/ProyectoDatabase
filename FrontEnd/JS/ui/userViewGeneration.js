@@ -1,5 +1,6 @@
 import { buildBrotesRows, createHeader } from './viewHelpers.js';
 
+// Renders the basic outbreak dashboard for regular users.
 export const renderUserView = async (container, user, roleName, onBack) => {
     container.innerHTML = '';
     container.classList.add('user-view-card');

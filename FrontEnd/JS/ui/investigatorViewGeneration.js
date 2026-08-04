@@ -1,11 +1,13 @@
 import { buildBrotesRows, createHeader } from './viewHelpers.js';
 
+// Escapes field values so they can be safely written to CSV format.
 const escapeCsvValue = (value) => {
     const stringValue = String(value ?? '');
     const escaped = stringValue.replace(/"/g, '""');
     return /[",\n]/.test(escaped) ? `"${escaped}"` : escaped;
 };
 
+// Builds and downloads a CSV file containing the outbreak rows for investigators.
 const exportCsv = (rows) => {
     const headers = [
         'Country',
@@ -51,6 +53,7 @@ const exportCsv = (rows) => {
 
 const buildTableRows = async (user) => buildBrotesRows(user);
 
+// Renders the investigator dashboard, including the export action for epidemic data.
 export const renderInvestigatorView = async (container, user, roleName, onBack) => {
     container.innerHTML = '';
     container.classList.add('user-view-card');

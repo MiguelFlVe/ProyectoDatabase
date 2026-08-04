@@ -3,6 +3,7 @@ import * as controller from '../controllers/users.controller.js';
 
 const router = express.Router();
 
+// Define las rutas CRUD para usuarios y las enlaza con sus controladores.
 router.get('/', controller.getUsers);
 router.get('/:id', controller.getUserById);
 router.post('/', controller.createUser);

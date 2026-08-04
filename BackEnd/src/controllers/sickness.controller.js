@@ -1,5 +1,6 @@
 import * as model from '../models/sickness.models.js';
 
+// Controlador para gestionar las peticiones relacionadas con enfermedades.
 export const getSickness = async (req, res, next) => {
   try {
     const items = await model.getAllSickness();
@@ -9,6 +10,7 @@ export const getSickness = async (req, res, next) => {
   }
 };
 
+// Obtiene una enfermedad por su id.
 export const getSicknessById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -22,6 +24,7 @@ export const getSicknessById = async (req, res, next) => {
   }
 };
 
+// Crea una enfermedad nueva a partir del cuerpo de la solicitud.
 export const createSickness = async (req, res, next) => {
   try {
     const item = await model.createSickness(req.body);
@@ -31,6 +34,7 @@ export const createSickness = async (req, res, next) => {
   }
 };
 
+// Actualiza una enfermedad existente y devuelve el recurso actualizado.
 export const updateSickness = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -45,6 +49,7 @@ export const updateSickness = async (req, res, next) => {
   }
 };
 
+// Elimina una enfermedad si existe.
 export const deleteSickness = async (req, res, next) => {
   try {
     const { id } = req.params;

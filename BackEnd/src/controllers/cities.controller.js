@@ -1,14 +1,18 @@
 import * as model from '../models/cities.models.js';
 
+// Controlador para gestionar las peticiones relacionadas con ciudades.
 export const getCities = async (req, res, next) => {
   try {
+    // Solicita todas las ciudades al modelo.
     const items = await model.getAllCities();
+    // Devuelve las ciudades como respuesta JSON.
     res.json(items);
   } catch (error) {
     next(error);
   }
 };
 
+// Obtiene una ciudad específica usando el id recibido en la URL.
 export const getCityById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -22,6 +26,7 @@ export const getCityById = async (req, res, next) => {
   }
 };
 
+// Crea una nueva ciudad con los datos enviados en el cuerpo de la petición.
 export const createCity = async (req, res, next) => {
   try {
     const item = await model.createCity(req.body);
@@ -31,6 +36,7 @@ export const createCity = async (req, res, next) => {
   }
 };
 
+// Actualiza una ciudad existente y devuelve la versión nueva.
 export const updateCity = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -45,6 +51,7 @@ export const updateCity = async (req, res, next) => {
   }
 };
 
+// Elimina una ciudad y responde con un estado vacío si fue exitosa.
 export const deleteCity = async (req, res, next) => {
   try {
     const { id } = req.params;

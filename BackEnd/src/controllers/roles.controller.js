@@ -1,5 +1,6 @@
 import * as model from '../models/roles.models.js';
 
+// Controlador para gestionar las peticiones relacionadas con roles.
 export const getRoles = async (req, res, next) => {
   try {
     const items = await model.getAllRoles();
@@ -9,6 +10,7 @@ export const getRoles = async (req, res, next) => {
   }
 };
 
+// Obtiene un role por su id.
 export const getRoleById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -22,6 +24,7 @@ export const getRoleById = async (req, res, next) => {
   }
 };
 
+// Crea un role nuevo a partir del cuerpo de la solicitud.
 export const createRole = async (req, res, next) => {
   try {
     const item = await model.createRole(req.body);
@@ -31,6 +34,7 @@ export const createRole = async (req, res, next) => {
   }
 };
 
+// Actualiza un role existente y devuelve el recurso actualizado.
 export const updateRole = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -45,6 +49,7 @@ export const updateRole = async (req, res, next) => {
   }
 };
 
+// Elimina un role si existe.
 export const deleteRole = async (req, res, next) => {
   try {
     const { id } = req.params;

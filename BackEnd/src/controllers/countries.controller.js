@@ -1,5 +1,6 @@
 import * as model from '../models/countries.models.js';
 
+// Controlador para gestionar las peticiones relacionadas con países.
 export const getCountries = async (req, res, next) => {
   try {
     const items = await model.getAllCountries();
@@ -9,6 +10,7 @@ export const getCountries = async (req, res, next) => {
   }
 };
 
+// Obtiene un país por su id.
 export const getCountryById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -22,6 +24,7 @@ export const getCountryById = async (req, res, next) => {
   }
 };
 
+// Crea un país nuevo a partir del cuerpo de la solicitud.
 export const createCountry = async (req, res, next) => {
   try {
     const item = await model.createCountry(req.body);
@@ -31,6 +34,7 @@ export const createCountry = async (req, res, next) => {
   }
 };
 
+// Actualiza un país existente y devuelve el recurso actualizado.
 export const updateCountry = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -45,6 +49,7 @@ export const updateCountry = async (req, res, next) => {
   }
 };
 
+// Elimina un país si existe.
 export const deleteCountry = async (req, res, next) => {
   try {
     const { id } = req.params;

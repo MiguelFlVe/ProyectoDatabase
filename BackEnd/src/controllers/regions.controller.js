@@ -1,5 +1,6 @@
 import * as model from '../models/regions.models.js';
 
+// Controlador para gestionar las peticiones relacionadas con regiones.
 export const getRegions = async (req, res, next) => {
   try {
     const items = await model.getAllRegions();
@@ -9,6 +10,7 @@ export const getRegions = async (req, res, next) => {
   }
 };
 
+// Obtiene una región por su id.
 export const getRegionById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -22,6 +24,7 @@ export const getRegionById = async (req, res, next) => {
   }
 };
 
+// Crea una región nueva a partir del cuerpo de la solicitud.
 export const createRegion = async (req, res, next) => {
   try {
     const item = await model.createRegion(req.body);
@@ -31,6 +34,7 @@ export const createRegion = async (req, res, next) => {
   }
 };
 
+// Actualiza una región existente y devuelve el recurso actualizado.
 export const updateRegion = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -45,6 +49,7 @@ export const updateRegion = async (req, res, next) => {
   }
 };
 
+// Elimina una región si existe.
 export const deleteRegion = async (req, res, next) => {
   try {
     const { id } = req.params;

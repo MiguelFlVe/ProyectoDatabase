@@ -1,5 +1,6 @@
 import { request } from '../api/api.js';
 
+// Service layer for resource-related CRUD requests against the backend.
 const endpoint = '/resources';
 
 export const getResources = () => request(endpoint);

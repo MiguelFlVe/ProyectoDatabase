@@ -1,5 +1,6 @@
 import * as model from '../models/resources.models.js';
 
+// Controlador para gestionar las peticiones relacionadas con recursos.
 export const getResources = async (req, res, next) => {
   try {
     const items = await model.getAllResources();
@@ -9,6 +10,7 @@ export const getResources = async (req, res, next) => {
   }
 };
 
+// Obtiene un recurso por su id.
 export const getResourceById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -22,6 +24,7 @@ export const getResourceById = async (req, res, next) => {
   }
 };
 
+// Crea un recurso nuevo a partir del cuerpo de la solicitud.
 export const createResource = async (req, res, next) => {
   try {
     const item = await model.createResource(req.body);
@@ -31,6 +34,7 @@ export const createResource = async (req, res, next) => {
   }
 };
 
+// Actualiza un recurso existente y devuelve el recurso actualizado.
 export const updateResource = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -45,6 +49,7 @@ export const updateResource = async (req, res, next) => {
   }
 };
 
+// Elimina un recurso si existe.
 export const deleteResource = async (req, res, next) => {
   try {
     const { id } = req.params;

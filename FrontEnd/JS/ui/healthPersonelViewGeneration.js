@@ -1,7 +1,13 @@
 import { buildBrotesRows, createField, createHeader, createSelect } from './viewHelpers.js';
+import { createMessageElement, showMessage } from '../utilities/ui.util.js';
+import { createSickness, deleteSickness, getSickness, updateSickness } from '../services/sickness.service.js';
 
+// Recupera las filas de brotes que deben mostrarse en la vista del personal de salud.
+// Se reutiliza la misma función de construcción de filas que emplean las demás vistas para mantener consistencia.
 const buildTableRows = async (user) => buildBrotesRows(user);
 
+// Renderiza la tabla de brotes para el personal médico con las mismas columnas y formato que otras vistas del sistema.
+// Recibe el contenedor donde se insertará la tabla y la lista de registros ya preparada.
 const renderTable = (container, rows) => {
     const tableWrapper = document.createElement('div');
     tableWrapper.className = 'table-wrapper';
@@ -58,6 +64,8 @@ const renderTable = (container, rows) => {
     container.appendChild(tableWrapper);
 };
 
+// Crea un bloque visual reutilizable para agrupar un formulario dentro de la vista.
+// El título del bloque y el contenido del formulario se insertan dentro de una tarjeta con estilo uniforme.
 const createFormSection = (container, title, body) => {
     const section = document.createElement('section');
     section.className = 'action-card';
@@ -69,6 +77,8 @@ const createFormSection = (container, title, body) => {
     container.appendChild(section);
 };
 
+// Renderiza la vista completa del personal de salud con la tabla de brotes y un formulario para gestionar brotes.
+// También recibe la función para volver al inicio y el rol detectado para mostrar información contextual.
 export const renderHealthPersonnelView = async (container, user, roleName, onBack) => {
     container.innerHTML = '';
     container.classList.add('user-view-card');
@@ -113,77 +123,176 @@ export const renderHealthPersonnelView = async (container, user, roleName, onBac
     const actionButtons = document.createElement('div');
     actionButtons.className = 'user-view-actions';
 
-    const createOutbreakButton = document.createElement('button');
-    createOutbreakButton.type = 'button';
-    createOutbreakButton.className = 'secondary-button';
-    createOutbreakButton.textContent = 'Crear nuevo Brote';
+    const manageOutbreaksButton = document.createElement('button');
+    manageOutbreaksButton.type = 'button';
+    manageOutbreaksButton.className = 'secondary-button';
+    manageOutbreaksButton.textContent = 'Gestionar brotes';
 
-    const addCasesButton = document.createElement('button');
-    addCasesButton.type = 'button';
-    addCasesButton.className = 'secondary-button';
-    addCasesButton.textContent = 'Agregar casos a un Brote';
-
-    actionButtons.append(createOutbreakButton, addCasesButton);
+    actionButtons.append(manageOutbreaksButton);
     container.appendChild(actionButtons);
 
     const formsContainer = document.createElement('div');
     formsContainer.className = 'forms-container';
     container.appendChild(formsContainer);
 
-    createOutbreakButton.addEventListener('click', () => {
+    manageOutbreaksButton.addEventListener('click', async () => {
         formsContainer.innerHTML = '';
         const form = document.createElement('form');
         form.className = 'action-form';
 
-        const nameField = createField({ labelText: 'Nombre del brote', id: 'outbreakName', placeholder: 'Ej. Brote de influenza' });
-        const agentField = createField({ labelText: 'Agente patógeno', id: 'outbreakAgent', placeholder: 'Ej. Virus H1N1' });
-        const stateField = createField({ labelText: 'Estado del brote', id: 'outbreakState', placeholder: 'Ej. Activo' });
-        const startDateField = createField({ labelText: 'Fecha de inicio', id: 'outbreakStartDate', type: 'date' });
-        const descriptionField = createField({ labelText: 'Descripción', id: 'outbreakDescription', placeholder: 'Detalles del brote' });
+        const actionSelect = createSelect({
+            labelText: 'Acción',
+            id: 'health-brote-action',
+            options: [
+                { value: 'create', label: 'Crear' },
+                { value: 'update', label: 'Actualizar' },
+                { value: 'delete', label: 'Eliminar' }
+            ]
+        });
+
+        const outbreakSelect = createSelect({
+            labelText: 'Seleccionar brote',
+            id: 'health-brote-select',
+            options: [{ value: '', label: 'Seleccione un brote' }]
+        });
+        outbreakSelect.wrapper.style.display = 'none';
+
+        const detailFields = [
+            createField({ labelText: 'Nombre del brote', id: 'health-brote-name', placeholder: 'Ej. Brote de influenza' }),
+            createField({ labelText: 'Agente patógeno', id: 'health-brote-agent', placeholder: 'Ej. Virus H1N1' }),
+            createField({ labelText: 'Estado del brote', id: 'health-brote-state', placeholder: 'Ej. Activo' }),
+            createField({ labelText: 'Fecha de inicio', id: 'health-brote-start-date', type: 'date' }),
+            createField({ labelText: 'Descripción', id: 'health-brote-description', placeholder: 'Detalles del brote' })
+        ];
+
+        const populateOutbreakFields = (outbreak) => {
+            const fieldMap = [
+                { input: document.getElementById('health-brote-name'), value: outbreak?.nombre || outbreak?.name || '' },
+                { input: document.getElementById('health-brote-agent'), value: outbreak?.agentePatogeno || outbreak?.agent || '' },
+                { input: document.getElementById('health-brote-state'), value: outbreak?.estado || outbreak?.state || '' },
+                { input: document.getElementById('health-brote-start-date'), value: outbreak?.fechaInicio || outbreak?.startDate || '' },
+                { input: document.getElementById('health-brote-description'), value: outbreak?.descripcion || outbreak?.description || '' }
+            ];
+
+            fieldMap.forEach(({ input, value }) => {
+                if (input) {
+                    input.value = value;
+                }
+            });
+        };
 
         const submitButton = document.createElement('button');
         submitButton.type = 'submit';
         submitButton.className = 'primary-button';
-        submitButton.textContent = 'Guardar brote';
+        submitButton.textContent = 'Guardar';
 
-        const infoText = document.createElement('p');
-        infoText.className = 'role-description';
-        infoText.textContent = `Se asociará al hospital ${hospitalName}${hospitalId ? ` (id ${hospitalId})` : ''}.`;
+        const messageElement = createMessageElement(form);
 
-        form.append(nameField.wrapper, agentField.wrapper, stateField.wrapper, startDateField.wrapper, descriptionField.wrapper, submitButton, infoText);
-        createFormSection(formsContainer, 'Crear nuevo brote', form);
-    });
+        const refreshOutbreakOptions = async () => {
+            const selectedAction = actionSelect.select.value;
+            const showSelection = selectedAction === 'update' || selectedAction === 'delete';
+            outbreakSelect.wrapper.style.display = showSelection ? '' : 'none';
+            const showDetails = selectedAction === 'create' || selectedAction === 'update';
+            detailFields.forEach(({ wrapper }) => {
+                wrapper.style.display = showDetails ? '' : 'none';
+            });
 
-    addCasesButton.addEventListener('click', () => {
-        formsContainer.innerHTML = '';
-        const form = document.createElement('form');
-        form.className = 'action-form';
+            if (!showSelection) {
+                detailFields.forEach(({ field }) => {
+                    field.input.value = '';
+                });
+                return;
+            }
 
-        const outbreakOptions = rows
-            .filter((row) => row.hospital && String(row.hospital.idHospital) === String(hospitalId))
-            .map((row) => ({ value: String(row.id), label: row.name }));
+            const availableOutbreaks = await getSickness();
+            outbreakSelect.select.innerHTML = '';
+            const placeholderOption = document.createElement('option');
+            placeholderOption.value = '';
+            placeholderOption.textContent = Array.isArray(availableOutbreaks) && availableOutbreaks.length
+                ? 'Seleccione un brote'
+                : 'No hay brotes disponibles';
+            outbreakSelect.select.appendChild(placeholderOption);
 
-        const outbreakSelect = createSelect({ labelText: 'Selecciona un brote', id: 'caseOutbreak', options: outbreakOptions });
-        const confirmedField = createField({ labelText: 'Casos confirmados', id: 'caseConfirmed', type: 'number', value: '0' });
-        const suspectedField = createField({ labelText: 'Casos sospechosos', id: 'caseSuspected', type: 'number', value: '0' });
-        const deathsField = createField({ labelText: 'Fallecidos', id: 'caseDeaths', type: 'number', value: '0' });
-        const recoveredField = createField({ labelText: 'Recuperados', id: 'caseRecovered', type: 'number', value: '0' });
-        const confirmedDeductionField = createField({ labelText: '¿Casos sospechosos confirmados?', id: 'caseConfirmedDeduction', type: 'number', value: '0' });
-        const confirmationQuestion = document.createElement('div');
-        confirmationQuestion.className = 'field-group';
-        const confirmationLabel = document.createElement('label');
-        confirmationLabel.textContent = '¿Desea confirmar los casos sospechosos?';
-        const confirmationCheckbox = document.createElement('input');
-        confirmationCheckbox.type = 'checkbox';
-        confirmationCheckbox.id = 'confirmSuspectedCases';
-        confirmationQuestion.append(confirmationLabel, confirmationCheckbox);
+            if (Array.isArray(availableOutbreaks)) {
+                availableOutbreaks.forEach((outbreak) => {
+                    const optionElement = document.createElement('option');
+                    optionElement.value = String(outbreak.idBrote ?? outbreak.id ?? '');
+                    optionElement.textContent = outbreak.nombre || outbreak.name || 'Sin nombre';
+                    outbreakSelect.select.appendChild(optionElement);
+                });
+            }
 
-        const submitButton = document.createElement('button');
-        submitButton.type = 'submit';
-        submitButton.className = 'primary-button';
-        submitButton.textContent = 'Guardar casos';
+            detailFields.forEach(({ field }) => {
+                field.input.value = '';
+            });
+        };
 
-        form.append(outbreakSelect.wrapper, confirmedField.wrapper, suspectedField.wrapper, deathsField.wrapper, recoveredField.wrapper, confirmedDeductionField.wrapper, confirmationQuestion, submitButton);
-        createFormSection(formsContainer, 'Agregar casos a un brote', form);
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const selectedAction = actionSelect.select.value;
+            const selectedId = outbreakSelect.select.value;
+
+            if ((selectedAction === 'update' || selectedAction === 'delete') && !selectedId) {
+                showMessage(messageElement, 'Debe seleccionar un brote para continuar.', true);
+                return;
+            }
+
+            try {
+                if (selectedAction === 'delete') {
+                    await deleteSickness(selectedId);
+                    showMessage(messageElement, 'El brote ha sido eliminado correctamente.', false);
+                    return;
+                }
+
+                const payload = {
+                    nombre: document.getElementById('health-brote-name').value,
+                    agentePatogeno: document.getElementById('health-brote-agent').value,
+                    estado: document.getElementById('health-brote-state').value,
+                    fechaInicio: document.getElementById('health-brote-start-date').value,
+                    descripcion: document.getElementById('health-brote-description').value
+                };
+
+                if (selectedAction === 'create') {
+                    await createSickness(payload);
+                    showMessage(messageElement, 'El brote ha sido creado correctamente.', false);
+                } else if (selectedAction === 'update') {
+                    await updateSickness(selectedId, payload);
+                    showMessage(messageElement, 'El brote ha sido actualizado correctamente.', false);
+                }
+            } catch (error) {
+                showMessage(messageElement, error.message || 'No se pudo completar la operación.', true);
+            }
+        });
+
+        actionSelect.select.addEventListener('change', () => {
+            refreshOutbreakOptions();
+        });
+
+        outbreakSelect.select.addEventListener('change', async () => {
+            if (actionSelect.select.value !== 'update') {
+                return;
+            }
+
+            const selectedId = outbreakSelect.select.value;
+            if (!selectedId) {
+                detailFields.forEach(({ field }) => {
+                    field.input.value = '';
+                });
+                return;
+            }
+
+            const availableOutbreaks = await getSickness();
+            const selectedOutbreak = Array.isArray(availableOutbreaks)
+                ? availableOutbreaks.find((outbreak) => String(outbreak.idBrote ?? outbreak.id ?? '') === selectedId)
+                : null;
+
+            if (selectedOutbreak) {
+                populateOutbreakFields(selectedOutbreak);
+            }
+        });
+
+        form.append(actionSelect.wrapper, outbreakSelect.wrapper, ...detailFields.map(({ wrapper }) => wrapper), submitButton, messageElement);
+        createFormSection(formsContainer, 'Gestionar brotes', form);
+        await refreshOutbreakOptions();
     });
 };

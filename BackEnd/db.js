@@ -1,7 +1,8 @@
 import mysql from 'mysql2/promise';
 import 'dotenv/config';
 
-// Creamos un pool usando las credenciales de Workbench
+// Crea un pool de conexiones reutilizables para hablar con MySQL.
+// Esto evita abrir y cerrar una conexión nueva en cada consulta.
 export const pool = mysql.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
@@ -13,15 +14,15 @@ export const pool = mysql.createPool({
   queueLimit: 0
 });
 
-// Función simple para probar que la conexión funciona
+// Prueba la conexión con la base de datos al iniciar este módulo.
 const probarConexion = async () => {
   try {
     const connection = await pool.getConnection();
     console.log('Conexión exitosa a MySQL (Workbench)');
-    connection.release(); // Liberamos la conexión de vuelta al pool
+    connection.release(); // Devuelve la conexión al pool cuando termina.
   } catch (error) {
     console.error('Error al conectar a la base de datos:', error.message);
   }
-}
+};
 
 probarConexion();

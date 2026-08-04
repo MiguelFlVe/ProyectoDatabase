@@ -1,5 +1,6 @@
 import * as model from '../models/users.models.js';
 
+// Controlador para gestionar las peticiones relacionadas con usuarios.
 export const getUsers = async (req, res, next) => {
   try {
     const items = await model.getAllUsers();
@@ -9,6 +10,7 @@ export const getUsers = async (req, res, next) => {
   }
 };
 
+// Obtiene un usuario por su id.
 export const getUserById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -22,6 +24,7 @@ export const getUserById = async (req, res, next) => {
   }
 };
 
+// Crea un usuario nuevo a partir del cuerpo de la solicitud.
 export const createUser = async (req, res, next) => {
   try {
     const item = await model.createUser(req.body);
@@ -31,6 +34,7 @@ export const createUser = async (req, res, next) => {
   }
 };
 
+// Actualiza un usuario existente y devuelve el recurso actualizado.
 export const updateUser = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -45,6 +49,7 @@ export const updateUser = async (req, res, next) => {
   }
 };
 
+// Elimina un usuario si existe.
 export const deleteUser = async (req, res, next) => {
   try {
     const { id } = req.params;

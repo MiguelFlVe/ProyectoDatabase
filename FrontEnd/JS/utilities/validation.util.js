@@ -1,3 +1,5 @@
+// Shared validation helpers used by the authentication flow.
+// They keep the form logic consistent and avoid duplicated input checks.
 export const isNonEmptyString = (value) => typeof value === 'string' && value.trim().length > 0;
 
 export const validateSignInFields = (username, password) => {

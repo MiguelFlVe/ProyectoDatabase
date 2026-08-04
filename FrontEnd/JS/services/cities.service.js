@@ -1,5 +1,6 @@
 import { request } from '../api/api.js';
 
+// Service layer for city-related CRUD requests against the backend.
 const endpoint = '/cities';
 
 export const getCities = () => request(endpoint);

@@ -1,5 +1,6 @@
 import { createMessageElement } from '../utilities/ui.util.js';
 
+// This fallback view is shown when the user role does not match one of the specialized dashboards.
 const renderUserView = (container, user, roleName, onBack) => {
     container.innerHTML = '';
     container.appendChild(createHeader('Access granted', 'You are signed in with your assigned role.'));
@@ -30,6 +31,7 @@ const renderUserView = (container, user, roleName, onBack) => {
     });
 };
 
+// Reusable factory for creating labeled input controls in the forms.
 const createInputField = ({ labelText, id, type = 'text', placeholder }) => {
     const label = document.createElement('label');
     label.htmlFor = id;
@@ -47,6 +49,7 @@ const createInputField = ({ labelText, id, type = 'text', placeholder }) => {
     return { wrapper, input };
 };
 
+// Reusable factory for creating labeled select controls with a default placeholder option.
 const createSelectField = ({ labelText, id, options }) => {
     const label = document.createElement('label');
     label.htmlFor = id;
@@ -76,6 +79,7 @@ const createSelectField = ({ labelText, id, options }) => {
     return { wrapper, select };
 };
 
+// Creates the common page header used by the sign-in and sign-up screens.
 const createHeader = (title, subtitle) => {
     const header = document.createElement('div');
     header.className = 'form-header';
@@ -89,6 +93,7 @@ const createHeader = (title, subtitle) => {
     return header;
 };
 
+// Renders the sign-in screen and wires it to the authentication callback.
 export const renderSignInView = (container, onSubmit, onCreateAccount) => {
     container.innerHTML = '';
     container.appendChild(createHeader('Sign In', 'Welcome back to your healthcare dashboard.'));
@@ -132,6 +137,7 @@ export const renderSignInView = (container, onSubmit, onCreateAccount) => {
     });
 };
 
+// Chooses the correct role-specific dashboard based on the detected user role.
 export const renderUserRoleView = (container, user, roleName, onBack) => {
     const normalizedRole = typeof roleName === 'string' ? roleName.trim().toLowerCase() : '';
 
@@ -166,6 +172,7 @@ export const renderUserRoleView = (container, user, roleName, onBack) => {
     renderUserView(container, user, roleName, onBack);
 };
 
+// Renders the account creation form and sends the submitted data to the sign-up handler.
 export const renderSignUpView = (container, onSubmit, onBack, cities = []) => {
     container.innerHTML = '';
     container.appendChild(createHeader('Create account', 'Register a new healthcare user.'));
